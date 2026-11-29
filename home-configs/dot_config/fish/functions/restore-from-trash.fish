@@ -2,7 +2,7 @@
 function restore-from-trash --description 'restore trashed files, picked with television\'s trash channels'
     argparse r/root -- $argv; or return
 
-    set -l su # empty normally, "sudo" in root mode
+    set -l su env # "env" normally (a harmless no-op prefix, since an empty or keyword $su can't be used as a command), "sudo" in root mode
     set -l channel trash
 
     if set -q _flag_root
@@ -11,7 +11,11 @@ function restore-from-trash --description 'restore trashed files, picked with te
         set channel trash-root
     end
 
-    set -l picks (tv --ui-scale 100 $channel)
+    # run tv through a pipe instead of (...) so the preview renders, then read the picks back from a temp file
+    set -l tmp (mktemp)
+    tv --ui-scale 100 $channel | cat >$tmp
+    set -l picks (cat $tmp)
+    rm -f $tmp
     test (count $picks) -gt 0; or return 1
 
     for pick in $picks
