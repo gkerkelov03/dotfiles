@@ -3,41 +3,18 @@ function age-encrypt --description 'Encrypt a file with a passphrase, then with 
         echo "usage: age-encrypt <input file> <output file>" >&2
         return 1
     end
-
-    set -l input $argv[1]
-    set -l output $argv[2]
-    set -l keyfile ~/other/age-key.txt
-
-    if not test -f $input
-        echo "age-encrypt: '$input' is not a regular file" >&2
-        return 1
-    end
-    if test -e $output
-        echo "age-encrypt: '$output' already exists, refusing to overwrite" >&2
-        return 1
-    end
-    if not test -f $keyfile
-        echo "age-encrypt: key file '$keyfile' not found" >&2
+    if test -e $argv[2]
+        echo "age-encrypt: '$argv[2]' already exists" >&2
         return 1
     end
 
-    set -l recipient (age-keygen -y $keyfile)
-    if test -z "$recipient"
-        echo "age-encrypt: could not read the public key from '$keyfile'" >&2
-        return 1
-    end
+    set -l recipient (age-keygen -y ~/other/age-key.txt); or return 1
 
     # inner layer: passphrase, outer layer: post-quantum key
-    age -p $input | age -r $recipient -o $output
+    age -p $argv[1] | age -r $recipient -o $argv[2]
     set -l st $pipestatus
-
-    for s in $st
-        if test $s -ne 0
-            echo "age-encrypt: encryption failed" >&2
-            rm -f $output
-            return 1
-        end
+    if test "$st" != "0 0"
+        rm -f $argv[2]
+        return 1
     end
-
-    echo "Encrypted '$input' -> '$output'"
 end
