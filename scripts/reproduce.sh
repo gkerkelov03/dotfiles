@@ -39,4 +39,7 @@ sudo systemctl enable --now libvirtd
 #autostart libvirt's default network so that the VMs can get an IP address from the DHCP server that libvirt runs
 sudo virsh net-autostart default
 
+#the service that starts the ssh-agent
+systemctl --user enable --now ssh-agent.service
+
 echo "Done"
