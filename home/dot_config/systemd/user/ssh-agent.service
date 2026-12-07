@@ -1,0 +1,12 @@
+[Unit]
+Description=SSH key agent
+
+[Service]
+Type=simple
+Environment=SSH_AUTH_SOCK=%h/.ssh/agent.sock
+ExecStartPre=/bin/rm -f %h/.ssh/agent.sock
+ExecStart=/usr/bin/ssh-agent -D -a %h/.ssh/agent.sock
+SuccessExitStatus=2
+
+[Install]
+WantedBy=default.target
