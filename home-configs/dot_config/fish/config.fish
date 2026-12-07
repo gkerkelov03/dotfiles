@@ -6,6 +6,9 @@ set -Ux TIME_STYLE '+%d/%m/%Y %H:%M' #time format for eza and ls mainly
 # Set the default fish_greeting to nothing, otherwise it prints "Welcome to fish"
 set -g fish_greeting
 
+alias pkg="pkg.cs"
+alias gum-helper="gum-helper.sh"
+
 if status is-interactive
     # load caelestia color scheme
     cat ~/.local/state/caelestia/sequences.txt 2>/dev/null
@@ -79,7 +82,6 @@ if status is-interactive
     alias paste="wl-paste"
     alias yt="gophertube"
 
-    alias pkg="pkg.cs"
     alias chezmoi-run-scripts="chezmoi apply --include=scripts"
     alias refresh-mirrors="sudo systemctl start reflector.service"
 
@@ -108,6 +110,13 @@ if status is-interactive
 
     function mkcd --description 'create a directory and cd into it'
         mkdir -p $argv[1]; and cd $argv[1]
+    end
+
+    function delete --description 'rm -rf, then warn to use trash-put instead'
+        command rm -rf $argv
+        set -l rc $status
+        gum-helper show-warning "Use trash-put to trash files"
+        return $rc
     end
 
     function copy --description 'copy file contents or stdin to clipboard'

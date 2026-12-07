@@ -1,0 +1,16 @@
+#!/bin/bash
+
+# {{ output "sh" "-c" "find ~/dotfiles/scripts -maxdepth 1 -name '*.sh' -printf '%f\\n' | sort | sha256sum" }}
+
+set -euo pipefail
+
+src="$HOME/dotfiles/scripts"
+dst="$HOME/.local/bin"
+mkdir -p "$dst"
+
+# remove old links pointing into the scripts folder (covers deleted/renamed scripts)
+find "$dst" -maxdepth 1 -type l -lname "$src/*" -delete
+
+for f in "$src"/*.sh; do
+    ln -sf "$f" "$dst/$(basename "${f%.sh}")"
+done
