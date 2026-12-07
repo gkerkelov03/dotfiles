@@ -12,7 +12,7 @@ jq -r '
   | "\(.key | pad(30))\("[" + $s + "]" | pad(24))\(.value)"
 ' "$HOME/dotfiles/arch/packages.json"
 '''
-output = "{split: :0}"
+output = "{split: :0}:\n{replace:s/^\\S+\\s+\\[[^\\]]*\\]\\s+//}"
 frecency = false
 
 [preview]
