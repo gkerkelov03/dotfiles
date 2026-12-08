@@ -1,171 +1,103 @@
 # Usage:
 #   show_usage <name> <description> <@section:content> ...
 #
-# Mandatory sections:
-#   @usage:<syntax>           📕 Usage
-#   @example:<cmd>|<desc>     💡 Example
-#
-# Optional sections (rendered in fixed canonical order):
-#   @command:<cmd>|<desc>     ⚡ Command
-#   @flag:<flag>|<desc>       🚩 Flag
-#   @env:<VAR>|<desc>         🌍 Environment
-#   @note:<text>              📌 Note
-#
-# Prints to stdout. Add >&2 when showing it after an error.
+# Mandatory: @usage:<syntax>, @example:<cmd>|<desc>
+# Optional:  @command:<cmd>|<desc>, @flag:<flag>|<desc>, @env:<VAR>|<desc>, @note:<text>
 show_usage() {
-    [[ -n ${ZSH_VERSION-} ]] && emulate -L bash
+    if [[ -z ${1-} ]]; then
+        show_error "show_usage: missing script name"
+        return 1
+    fi
+    if [[ -z ${2-} ]]; then
+        show_error "show_usage: missing description"
+        return 1
+    fi
 
-    local name="${1:?Missing script name for show-usage}"
-    local description="${2:?Missing description for show-usage}"
+    local name="$1"
+    local description="$2"
     shift 2
 
-    # Force 16-color output even when called inside scripts or subshells
-    local NO_COLOR=""
-    local CLICOLOR_FORCE="1"
+    local NO_COLOR="" CLICOLOR_FORCE="1"
     export NO_COLOR CLICOLOR_FORCE
 
-    # 16-color ANSI palette
-    local c_black="0" c_bright_red="9" c_bright_green="10"
-    local c_bright_yellow="11" c_bright_blue="12" c_bright_magenta="13"
-    local c_bright_cyan="14"
-
-    local inner_width=64
-
-    # Helper: renders a pill badge with balanced top/bottom and left/right padding
-    _usage_pill() {
-        local bg="$1"
-        local text="$2"
-        local left_cap right_cap body
-
-        left_cap=$(gum style --foreground "$bg" "")
-        body=$(gum style \
-            --background "$bg" \
-            --foreground "$c_black" \
-            --bold \
-            "$text")
-        right_cap=$(gum style --foreground "$bg" "")
-
-        gum join --horizontal --align center "$left_cap" "$body" "$right_cap"
-    }
-
-    # Fixed canonical sections:
-    # Each section gets its own distinct 16-color highlight across badge, key, and description.
+    # 16-color ANSI codes: 0=black, 9=bright-red, 10=bright-green,
+    # 11=bright-yellow, 12=bright-blue, 13=bright-magenta, 14=bright-cyan
+    local w=64
     local keys=("usage" "command" "flag" "example" "env" "note")
     local labels=("📙 Usage" "⚡ Commands" "🚩 Flags" "💡 Examples" "🌍 Environment" "📌 Notes")
-    local section_colors=(
-        "$c_bright_cyan"
-        "$c_bright_green"
-        "$c_bright_yellow"
-        "$c_bright_blue"
-        "$c_bright_red"
-        "$c_bright_magenta"
+    local colors=("14" "10" "11" "12" "9" "13")
+
+    local -A left_col right_col
+    local k
+    for k in "${keys[@]}"; do
+        left_col["$k"]=""
+        right_col["$k"]=""
+    done
+
+    _pill() {
+        local bg="$1" text="$2"
+        gum join --horizontal --align center \
+            "$(gum style --foreground "$bg" "")" \
+            "$(gum style --background "$bg" --foreground "0" --bold "$text")" \
+            "$(gum style --foreground "$bg" "")"
+    }
+
+    local arg tag rest
+    for arg in "$@"; do
+        [[ $arg != @*:* ]] && {
+            show_error "show_usage: invalid line '$arg'"
+            return 1
+        }
+        tag="${arg#@}"
+        tag="${tag%%:*}"
+        rest="${arg#*:}"
+        [[ -n ${left_col["$tag"]+x} ]] || {
+            show_error "show_usage: unknown section '@$tag'"
+            return 1
+        }
+
+        if [[ $rest == *"|"* ]]; then
+            left_col["$tag"]+="${rest%%|*}"$'\n'
+            right_col["$tag"]+="${rest#*|}"$'\n'
+        else
+            left_col["$tag"]+="$rest"$'\n'
+            right_col["$tag"]+=$'\n'
+        fi
+    done
+
+    [[ -z ${left_col[usage]//[$'\n']/} ]] && {
+        show_error "show_usage: missing @usage for '$name'"
+        return 1
+    }
+    [[ -z ${left_col[example]//[$'\n']/} ]] && {
+        show_error "show_usage: missing @example for '$name'"
+        return 1
+    }
+
+    local blocks=(
+        "$(gum style --align center --width "$w" "$(_pill "13" "🤔 Help for $name")")"
+        "$(gum style --align center --width "$w" "$description")"
+        "$(gum style --foreground "13" --align center --width "$w" "────────────────────────────────────────────────────────────")"
     )
 
-    local -A flag_cols text_cols
-    local key
-    for key in "${keys[@]}"; do
-        flag_cols["$key"]=""
-        text_cols["$key"]=""
+    local i l r l_styled r_styled sec
+    for ((i = 0; i < ${#keys[@]}; i++)); do
+        k="${keys[i]}"
+        l="${left_col["$k"]%$'\n'}"
+        r="${right_col["$k"]%$'\n'}"
+        [[ -z "${l//[$'\n']/}${r//[$'\n']/}" ]] && continue
+
+        l_styled=" "
+        r_styled=" "
+        [[ -n "${l//[$'\n']/}" ]] && l_styled=$(printf '%s' "$l" | gum style --foreground "${colors[i]}" --bold --padding "0 3 0 2")
+        [[ -n "${r//[$'\n']/}" ]] && r_styled=$(printf '%s' "$r" | gum style --foreground "${colors[i]}")
+
+        sec=$(gum join --vertical --align left \
+            "$(_pill "${colors[i]}" "${labels[i]}")" \
+            "$(gum join --horizontal --align top "$l_styled" "$r_styled")")
+        blocks+=("$(gum style --margin "1 0 0 0" "$sec")")
     done
 
-    local item tag payload
-    for item in "$@"; do
-        if [[ $item != @*:* ]]; then
-            show_error "show_usage: invalid line '$item' (must start with @usage:, @command:, @flag:, @example:, @env:, or @note:)"
-            return 1
-        fi
-
-        tag="${item%%:*}"
-        tag="${tag#@}"
-        payload="${item#*:}"
-
-        case "$tag" in
-        usage | command | flag | example | env | note) ;;
-        *)
-            show_error "show_usage: unknown section '@$tag' (allowed: ${keys[*]})"
-            return 1
-            ;;
-        esac
-
-        if [[ $payload == *"|"* ]]; then
-            flag_cols["$tag"]+="${payload%%|*}"$'\n'
-            text_cols["$tag"]+="${payload#*|}"$'\n'
-        else
-            flag_cols["$tag"]+="$payload"$'\n'
-            text_cols["$tag"]+=$'\n'
-        fi
-    done
-
-    # Enforce mandatory sections: usage and example
-    local has_usage="${flag_cols[usage]//[$'\n']/}"
-    local has_example="${flag_cols[example]//[$'\n']/}"
-    if [[ -z $has_usage ]]; then
-        show_error "show_usage: missing mandatory @usage: section for '$name'"
-        return 1
-    fi
-    if [[ -z $has_example ]]; then
-        show_error "show_usage: missing mandatory @example: section for '$name'"
-        return 1
-    fi
-
-    # Centered "Help for <name>" title pill + centered plain-text description + divider
-    local title_pill window_title desc_line divider
-    title_pill=$(_usage_pill "$c_bright_magenta" "🤔 Help for $name")
-
-    window_title=$(gum style \
-        --align center \
-        --width "$inner_width" \
-        "$title_pill")
-
-    desc_line=$(gum style \
-        --align center \
-        --width "$inner_width" \
-        "$description")
-
-    divider=$(gum style \
-        --foreground "$c_bright_magenta" \
-        --align center \
-        --width "$inner_width" \
-        "────────────────────────────────────────────────────────────")
-
-    local blocks=("$window_title" "$desc_line" "$divider")
-    local idx color title raw_flag raw_text flag_column text_column section
-
-    for ((idx = 0; idx < ${#keys[@]}; idx++)); do
-        key="${keys[idx]}"
-        color="${section_colors[idx]}"
-        raw_flag="${flag_cols["$key"]%$'\n'}"
-        raw_text="${text_cols["$key"]%$'\n'}"
-
-        # Skip empty optional sections
-        [[ -z "${raw_flag//[$'\n']/}" && -z "${raw_text//[$'\n']/}" ]] && continue
-
-        title=$(_usage_pill "$color" "${labels[idx]}")
-
-        if [[ -n "${raw_flag//[$'\n']/}" ]]; then
-            flag_column=$(printf '%s' "$raw_flag" | gum style \
-                --foreground "$color" \
-                --bold \
-                --padding "0 3 0 2")
-        else
-            flag_column=" "
-        fi
-
-        if [[ -n "${raw_text//[$'\n']/}" ]]; then
-            text_column=$(printf '%s' "$raw_text" | gum style \
-                --foreground "$color")
-        else
-            text_column=" "
-        fi
-
-        section=$(gum join --horizontal --align top "$flag_column" "$text_column")
-        section=$(gum join --vertical --align left "$title" "$section")
-        blocks+=("$(gum style --margin "1 0 0 0" "$section")")
-    done
-
-    gum style \
-        --border rounded \
-        --border-foreground "$c_bright_cyan" \
-        --padding "1 2" \
+    gum style --border rounded --border-foreground "14" --padding "1 2" \
         "$(gum join --vertical --align left "${blocks[@]}")"
 }
