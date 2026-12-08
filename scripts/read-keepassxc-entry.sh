@@ -6,6 +6,7 @@ YUBIKEY_SLOT=2
 # Unlocks the vault (master password via fuzzel + YubiKey touch) and stores the
 # entry's username/password in the variables named USER_VAR and PASS_VAR.
 read_keepassxc_entry() {
+    gum-helper require-binaries fuzzel keepassxc-cli
     local entry_name=$1 # the first parameter passed to the script is the entry name
 
     #username and password are the variables from the outer script passed by reference

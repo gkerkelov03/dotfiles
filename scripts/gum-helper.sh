@@ -11,7 +11,7 @@ COLOR_CONTRAST="0" # Dark background contrast for text inside colored badges
 
 require_binaries() {
     if [[ $# -eq 0 ]]; then
-        echo "Error: require requires at least one binary name." >&2
+        echo "Error: require-binaries needs at least one binary name." >&2
         exit 1
     fi
 
@@ -135,32 +135,31 @@ choose_many() {
         --selected.bold
 }
 
+# Usage:
+#   gum-helper input [-p|--password] [-d|--default <value>] <header> [placeholder]
+#   gum-helper input -p -d "hunter2" "Enter a passphrase" "hidden while typing"
+#   gum-helper input -d "hunter2" -p "Enter a passphrase" "hidden while typing"
 input_text() {
     local password=0
     local default=""
 
-    while [[ $# -gt 0 ]]; do
+    while [[ ${1:-} == -* ]]; do
         case "$1" in
-        -p | --password)
-            password=1
-            shift
-            ;;
+        -p | --password) password=1 ;;
         -d | --default)
             default="${2:?Missing value for --default}"
-            shift 2
+            shift # extra shift: the option takes a value
             ;;
         --)
             shift
             break
             ;;
-        -*)
+        *)
             echo "Error: input: unknown option '$1'." >&2
             exit 1
             ;;
-        *)
-            break
-            ;;
         esac
+        shift
     done
 
     local header="${1:?Missing header for input}"
@@ -258,7 +257,7 @@ Commands:
                                 Prompt for a line of text (prints to stdout);
                                 -p hides the typed characters
   spin <title> <cmd> [args...]  Run a command behind a spinner
-  require <cmd...>              Verify required binaries exist in PATH
+  require-binaries <cmd...>              Verify required binaries exist in PATH
   demo                          Run an interactive visual & functional demo
 EOF
 }
@@ -281,7 +280,7 @@ dispatch() {
     choose-multi) choose_many "$@" ;;
     input) input_text "$@" ;;
     spin) spin_task "$@" ;;
-    require) require_binaries "$@" ;;
+    require-binaries) require_binaries "$@" ;;
     demo) run_demo ;;
     -h | --help | help) print_usage ;;
     *)
