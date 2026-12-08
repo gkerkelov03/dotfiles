@@ -31,7 +31,7 @@ git clone https://gitlab.com/kerkelov/dotfiles ~/dotfiles
 ## 3. Run install-all-packages.sh
 
 ```bash
-bash ~/dotfiles/scripts/install-all-packages.sh
+bash $HOME/dotfiles/home/dot_local/bin/reproduce-qwesty/packages.sh
 ```
 
 > [!WARNING]
@@ -40,5 +40,5 @@ bash ~/dotfiles/scripts/install-all-packages.sh
 ## 4. Run reproduce.sh
 
 ```bash
-bash ~/dotfiles/scripts/reproduce.sh
+bash $HOME/dotfiles/home/dot_local/bin/reproduce-qwesty/reproduce.sh
 ```
