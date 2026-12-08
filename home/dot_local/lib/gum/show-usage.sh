@@ -27,7 +27,12 @@ show_usage() {
     local name="$1" description="$2"
     shift 2
 
-    local w=64
+    local cols w
+    cols=${COLUMNS:-$(tput cols 2>/dev/null)}
+    [[ $cols =~ ^[0-9]+$ ]] || cols=80
+    w=$((cols - 6))
+    ((w < 40)) && w=40 # don't let it get unreadably narrow
+
     local keys=("usage" "command" "flag" "example" "env" "note")
     local labels=("📙 Usage" "⚡ Commands" "🚩 Flags" "💡 Examples" "🌍 Environment" "📌 Notes")
     local colors=("14" "10" "11" "12" "9" "13")
@@ -121,7 +126,7 @@ show_usage() {
     inner+=("$(printf '%*s%s' "$desc_pad" "" "$description")")
 
     local rule=""
-    printf -v rule '%.0s─' $(seq 1 60)
+    printf -v rule '%.0s─' $(seq 1 "$w")
     inner+=("$(printf '%s%s\033[0m' "$(_fg 13)" "$rule")")
 
     local i c l r l_item r_item row
