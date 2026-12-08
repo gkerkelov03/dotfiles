@@ -1,7 +1,8 @@
 # Shared rclone code. Source it, never run it.
 # A provider script sets REMOTE, defines provider_create_remote, calls rclone_main.
 
-source "${BASH_SOURCE[0]%/*}/read-keepassxc-entry.sh"
+source "$HOME/dotfiles/home/dot_local/lib/gum/loader.sh"
+source "$HOME/dotfiles/home/dot_local/lib/read-keepassxc-entry.sh"
 
 LOCAL_PATH="$HOME/sync"
 
@@ -16,7 +17,7 @@ FLAGS=(
 )
 
 die() {
-    gum-helper show-error "$*"
+    gum_show_error "$*"
     exit 1
 }
 
@@ -34,37 +35,37 @@ remote_exists() { rclone listremotes | grep -qx "$REMOTE:"; }
 bisync() { rclone bisync "$REMOTE:sync" "$LOCAL_PATH" "${FLAGS[@]}" "$@"; }
 
 do_sync() {
-    gum-helper show-step "1/2 Unlocking KeePassXC"
+    gum_show_step "1/2 Unlocking KeePassXC"
     unlock_config
 
-    gum-helper show-step "2/2 Syncing with $REMOTE"
+    gum_show_step "2/2 Syncing with $REMOTE"
     remote_exists || die "$REMOTE is not set up. Run with --setup"
     bisync || die "Sync failed. Try --setup to repair it"
 }
 
 do_setup() {
-    gum-helper show-step "1/5 Unlocking KeePassXC"
+    gum_show_step "1/5 Unlocking KeePassXC"
     unlock_config
 
     # encrypt before any remote exists, so secrets never hit the disk in plain text
-    gum-helper show-step "2/5 Encrypting the rclone config"
+    gum_show_step "2/5 Encrypting the rclone config"
     if ! rclone config encryption check &>/dev/null; then
         rclone config encryption set --password-command "printenv RCLONE_CONFIG_PASS"
     fi
 
-    gum-helper show-step "3/5 Creating the remote"
+    gum_show_step "3/5 Creating the remote"
     if ! remote_exists; then
         provider_create_remote
     fi
 
-    gum-helper show-step "4/5 Preparing the check-access markers"
+    gum_show_step "4/5 Preparing the check-access markers"
     mkdir -p "$LOCAL_PATH"
     touch "$LOCAL_PATH/RCLONE_TEST"
     rclone copyto --ignore-existing "$LOCAL_PATH/RCLONE_TEST" "$REMOTE:sync/RCLONE_TEST"
 
-    gum-helper show-step "5/5 First sync"
+    gum_show_step "5/5 First sync"
     if ! bisync; then
-        gum-helper confirm "Rebuild with --resync? (the newer copy of each file wins)" ||
+        gum_confirm_action "Rebuild with --resync? (the newer copy of each file wins)" ||
             die "Nothing was rebuilt"
         bisync --resync --resync-mode newer
     fi
@@ -72,12 +73,12 @@ do_setup() {
 
 rclone_main() {
     : "${REMOTE:?Set REMOTE before calling rclone_main}"
-    gum-helper require-binaries rclone
+    gum_require_binaries gum rclone
 
     local mode=${1:-}
     if [[ -z $mode ]]; then
         local choice
-        choice=$(gum-helper choose "$REMOTE: what do you want to do?" sync setup) || exit 1
+        choice=$(gum_choose_one "$REMOTE: what do you want to do?" sync setup) || exit 1
         mode=--$choice
     fi
 

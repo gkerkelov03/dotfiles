@@ -33,8 +33,8 @@ vim.api.nvim_create_autocmd("VimLeavePre", {
 vim.api.nvim_create_autocmd("BufWritePost", {
   group = vim.api.nvim_create_augroup("ChezmoiApply", { clear = true }),
   pattern = {
-    vim.fn.expand("~/dotfiles/home-configs") .. "/*",
-    vim.fn.expand("~/dotfiles/system-configs") .. "/*",
+    vim.fn.expand("~/dotfiles/home") .. "/*",
+    vim.fn.expand("~/dotfiles/system") .. "/*",
   },
   callback = function(args)
     local file = args.match

@@ -1,4 +1,13 @@
 demo() {
+    gum-helper show-usage "examle-usage" "Two-way example sync of example ~/sync with Google Drive" \
+        "## Usage" \
+        "google-drive-sync [--sync | --setup]" \
+        "## Options" \
+        "--sync|Sync now" \
+        "--setup|First-time setup or repair" \
+        "## Examples" \
+        "google-drive-sync --sync|Run a sync without the menu"
+
     show_step "1/7 Callout Hierarchy"
     show_info "Syncing local dotfiles with remote repository"
     show_warning "Cache directory exceeds 2 GB threshold"

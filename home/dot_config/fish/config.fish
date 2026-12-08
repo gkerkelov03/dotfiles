@@ -1,13 +1,10 @@
-fish_add_path --path --move $HOME/.local/share/mise/shims $HOME/.local/bin $HOME/.dotnet/tools $HOME/dotfiles/scripts
+fish_add_path --path --move $HOME/.local/share/mise/shims $HOME/.local/bin
 
 set -gx BAT_THEME ansi
 set -Ux TIME_STYLE '+%d/%m/%Y %H:%M' #time format for eza and ls mainly
 
 # Set the default fish_greeting to nothing, otherwise it prints "Welcome to fish"
 set -g fish_greeting
-
-alias pkg="pkg.cs"
-alias gum-helper="gum-helper.sh"
 
 if status is-interactive
     # load caelestia color scheme
@@ -115,16 +112,26 @@ if status is-interactive
     function delete --description 'rm -rf, then warn to use trash-put instead'
         command rm -rf $argv
         set -l rc $status
-        gum-helper show-warning "Use trash-put to trash files"
+
+        if test $rc -eq 0
+            gum-helper show-info "Successfully deleted $argv"
+        else
+            gum-helper show-error "Failed to delete $argv (exit code $rc)"
+        end
+
+        gum-helper show-warning "Use trash-put to move files into the trash"
         return $rc
     end
 
     function copy --description 'copy file contents or stdin to clipboard'
         if test (count $argv) -gt 0
             wl-copy <$argv[1]
+            gum-helper show-info "Successfully copied $argv[1]"
         else
             wl-copy
+            gum-helper show-info "Successfully copied"
         end
+
     end
 
     function auto_ls --on-variable PWD --description 'list directory contents after cd'
