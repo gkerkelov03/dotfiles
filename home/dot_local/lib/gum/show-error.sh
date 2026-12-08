@@ -3,7 +3,7 @@ show_error() {
 
     gum style \
         --foreground "$COLOR_ERR" \
-        --border double \
+        --border rounded \
         --border-foreground "$COLOR_ERR" \
         --padding "0 1" \
         --bold \

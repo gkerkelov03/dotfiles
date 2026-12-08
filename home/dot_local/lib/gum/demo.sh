@@ -1,12 +1,12 @@
 demo() {
-    gum-helper show-usage "examle-usage" "Two-way example sync of example ~/sync with Google Drive" \
-        "## Usage" \
-        "google-drive-sync [--sync | --setup]" \
-        "## Options" \
-        "--sync|Sync now" \
-        "--setup|First-time setup or repair" \
-        "## Examples" \
-        "google-drive-sync --sync|Run a sync without the menu"
+    show_usage "backup-notes" "Sync markdown notes to cloud storage" \
+        "@usage:backup-notes <command> [flag]" \
+        "@command:sync|Push and pull notes now" \
+        "@flag:--dry-run|Preview changes without uploading" \
+        "@flag:-h, --help|Show this help output" \
+        "@example:backup-notes sync --dry-run|Test a sync safely" \
+        "@env:NOTES_DIR|Override default ~/notes folder" \
+        "@note:Requires rclone to be authenticated first."
 
     show_step "1/7 Callout Hierarchy"
     show_info "Syncing local dotfiles with remote repository"
@@ -38,11 +38,11 @@ demo() {
     show_info "Received ${#secret} characters"
 
     show_step "6/7 Minimal Spinner"
-    spin_task "Compiling assets with dynamic palette..." sleep 2
+    spin "Compiling assets with dynamic palette..." sleep 2
     show_info "Build finished in 2.0s"
 
     show_step "7/7 Pill Confirmation"
-    if confirm_action "Apply changes to active Caelestia session?"; then
+    if confirm "Apply changes to active Caelestia session?"; then
         show_info "Configuration reloaded."
     else
         show_warning "Changes discarded."
