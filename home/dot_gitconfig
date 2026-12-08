@@ -1,13 +1,10 @@
 [user]
     name = Georgi Kerkelov
-    email = gkerkelov03@gmail.com
+    email = mail@gkerkelov03.com
 
 [core]
     editor = nvim
     pager = delta
-    # Speed up git on large repos by caching file system stats
-    fsmonitor = true
-    untrackedCache = true
 
 [interactive]
     diffFilter = delta --color-only
