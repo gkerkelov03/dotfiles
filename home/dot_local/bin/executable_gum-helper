@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
-set -euo pipefail
+# gum-helper: run it as a CLI (gum-helper spin ...) or source it to get all helpers.
 
-# source the gum helper functions
-for file in "$HOME/dotfiles/home/dot_local/lib/gum/"*; do
-    source "$file"
+# Load every helper function. Path is relative to this file, so it works for
+# the installed copy (~/.local/bin + ~/.local/lib/gum) without hardcoding $HOME.
+_gum_lib_dir="$HOME/dotfiles/home/dot_local/lib/gum"
+for _gum_file in "$_gum_lib_dir"/*; do
+    [[ -f $_gum_file ]] || continue
+    source "$_gum_file"
 done
+unset _gum_lib_dir _gum_file
 
-print_usage() {
+gum_helper_usage() {
     show_usage "gum-helper" "Shared gum helpers for bash and fish scripts" \
         "@usage:gum-helper <command> [args...]" \
         "@command:show-usage|Display a beautiful usage menu" \
@@ -21,20 +25,19 @@ print_usage() {
         "@command:spin <title> <cmd> [args...]|Run a command behind a spinner" \
         "@command:require-binaries <cmd...>|Verify required binaries exist in PATH" \
         "@command:demo|Run an interactive visual & functional demo" \
-        "@flag:-p, --password|input: hide the typed characters" \
-        "@flag:-d, --default <val>|input: pre-fill a default value" \
-        "@example:gum-helper choose \"Pick one\" sync setup|Single-select menu, choice printed to stdout" \
-        "@example:gum-helper input -p \"Password\"|Prompt without echoing the typed characters" \
+        "@flag:-p, --password|input-text: hide the typed characters" \
+        "@flag:-d, --default <val>|input-text: pre-fill a default value" \
+        "@example:gum-helper choose-one \"Pick one\" sync setup|Single-select menu, choice printed to stdout" \
+        "@example:gum-helper input-text -p \"Password\"|Prompt without echoing the typed characters" \
         "@example:gum-helper spin \"Syncing\" rclone bisync ...|Run a command behind a spinner" \
-        "@note:spin runs its command as a subprocess, so it can't call shell functions."
+        "@note:spin runs its command as a subprocess, so it can't call shell functions." \
+        "@note:in bash scripts, 'source gum-helper' and call the functions directly (show_step, spin, ...)."
 }
 
-main() {
-    require_binaries gum
-
+gum_helper_main() {
     local cmd="${1:-}"
     if [[ -z "$cmd" ]]; then
-        print_usage >&2
+        gum_helper_usage >&2
         exit 1
     fi
     shift
@@ -52,13 +55,18 @@ main() {
     spin) spin "$@" ;;
     require-binaries) require_binaries "$@" ;;
     demo) demo ;;
-    -h | --help | help) print_usage ;;
+    -h | --help | help) gum_helper_usage ;;
     *)
         echo "Unknown command: $cmd" >&2
-        print_usage >&2
+        gum_helper_usage >&2
         exit 1
         ;;
     esac
 }
 
-main "$@"
+require_binaries gum
+# Run main only when executed, not when sourced.
+if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
+    set -euo pipefail
+    gum_helper_main "$@"
+fi

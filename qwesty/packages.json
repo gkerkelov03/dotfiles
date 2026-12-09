@@ -72,7 +72,7 @@
     "mpv": "media player",
     "keepassxc": "passwords manager",
     "libreoffice-fresh": "word, excel, power point, visio, access and some math formulas",
-    "localsend": "file sending among devices in the LAN. There is mobile app as well",
+    "localsend-bin": "file sending among devices in the LAN. There is mobile app as well",
     "satty": "image preview GUI app, the default we use for xdg-open"
   },
   "git": {
@@ -81,7 +81,7 @@
     "github-cli": "github cli",
     "git-delta": "pager for git diff",
     "gh-dash": "a  TUI dashboard for GitHub that lets you monitor, review, and manage pull requests and issues directly from your terminal using Vim-style keybindings and custom YAML search filters.",
-    "worktrunk": "git worktrees helper"
+    "worktrunk-bin": "git worktrees helper"
   },
   "modern cli tools": {
     "bat": "better cat",
@@ -103,7 +103,7 @@
     "jless": "view json",
     "jc": "turn text to json",
     "gron": "flatten json (mainly for grep/awk)",
-    "jqp": "jq query builder",
+    "jqp-bin": "jq query builder",
     "jq": "operate on json"
   },
   "dev tools": {
@@ -159,14 +159,13 @@
   },
   "unsorted": {
     "w3m": "text browser tui",
-    "browsh": "browser tui that is using the firefox engine. It depends on firefox to be installed.",
+    "browsh-bin": "browser tui that is using the firefox engine. It depends on firefox to be installed.",
     "gcalcli": "google calendar cli",
     "gum": "beautiful user input and output for cli tools, use it in your scripts instead of echo and read and so on..",
     "ast-grep": "search and replace tool for source code files that is self contained rust binary and uses built-in Abstract Syntax Trees (ASTs) to understand code structure. It is optional backend search-and-replace engine for the grug-far.nvim plugin",
     "archiso": "tool for making arch linux isos. even the official arch iso is made by this tool. The tool has two profiles a baseline profile and a releng one. They are just a starting point for your iso. The releng one is exactly the one that the official arch iso is built from so when you change it and build it you tweak the official arch iso however you want. The releng profile is located at /usr/share/archiso/configs/releng after you install the archiso tool and you just copy it to a folder of your choice and start tweaking it",
     "ytm-player-git": "youtube music TUI",
-    "gophertube": "youtube TUI",
-    "gemini-cli": "gemini cli tool",
+    "gophertube-bin": "youtube TUI",
     "electrum": "electrum the software BTC wallet app"
   }
 }

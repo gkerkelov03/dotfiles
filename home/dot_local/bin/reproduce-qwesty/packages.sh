@@ -1,60 +1,59 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+source "$HOME/dotfiles/home/dot_local/bin/gum-helper.sh"
+
 if [[ $EUID -eq 0 ]]; then
-    gum-helper show-error "Do not run this script as root."
+    show_error "Do not run this script as root."
     exit 1
 fi
 
-step=0
 packages_file="$HOME/dotfiles/qwesty/packages.json"
+mapfile -t all_packages < <(jq -r '.[] | keys_unsorted[] | select(length > 0)' "$packages_file")
 failed_pkgs=()
+step=0
+total_steps=$((2 + ${#all_packages[@]})) # update system + paru + one per package
 
-sudo -v
-gum-helper spin "Updating the system with paru -Syu" \
-    sudo pacman -Syu --needed --noconfirm base-devel git jq
-
-step=$((step + 1))
-gum-helper show-step "Step $step: update the system with paru -Syu"
-
-install_paru() {
-    local tmp rc
-    tmp=$(mktemp -d) || return 1
-
-    git clone --depth=1 https://aur.archlinux.org/paru.git "$tmp/paru" &&
-        (cd "$tmp/paru" && makepkg -si --noconfirm)
-    rc=$?
-
-    rm -rf "$tmp"
-    return $rc
+show_finished_step() {
+    step=$((step + 1))
+    show_step "Step $step/$total_steps: $1"
 }
 
-export -f install_paru
+install_paru() {
+    local tmp rc=0
+    tmp=$(mktemp -d) || return 1
 
-# Install paru if not already installed
+    git clone --depth=1 https://aur.archlinux.org/paru-bin.git "$tmp/paru" &&
+        (cd "$tmp/paru" && makepkg -si --noconfirm) || rc=$?
+
+    rm -rf "$tmp"
+    return "$rc"
+}
+
+# type the password once; the spinner would hide a prompt later
+sudo -v
+
+spin "Updating the system" \
+    sudo pacman -Syu --noconfirm base-devel git jq
+show_finished_step "make sure the system is updated"
+
 if ! command -v paru >/dev/null 2>&1; then
-    sudo -v
-    gum-helper spin "Installing paru" install_paru
+    spin "Installing paru" install_paru
 fi
+show_finished_step "make sure paru is instlled"
 
-step=$((step + 1))
-gum-helper show-step "Step: $step make sure paru is installed"
-
-# Install all packages from the packages.json file
-mapfile -t pkgs < <(jq -r '.[] | keys_unsorted[] | select(length > 0)' "$packages_file")
-
-for pkg in "${pkgs[@]}"; do
-
-    if ! gum-helper spin "Installing $pkg" paru -S --needed --noconfirm "$pkg"; then
+for pkg in "${all_packages[@]}"; do
+    if spin "Installing $pkg" \
+        paru -S --needed --noconfirm --sudoloop "$pkg"; then
+        show_finished_step "make sure $pkg is installed"
+    else
+        step=$((step + 1)) # keep the numbering in sync
         failed_pkgs+=("$pkg")
     fi
-
-    step=$((step + 1))
-    gum-helper show-step "Step $step: try to install package $pkg"
 done
 
-# Report the results
-gum-helper show-info "Installation finished!"
+show_info "Installation finished!"
 if ((${#failed_pkgs[@]} > 0)); then
-    gum-helper show-error "Failed packages (${#failed_pkgs[@]}): ${failed_pkgs[*]}"
+    show_error "Failed packages (${#failed_pkgs[@]}): ${failed_pkgs[*]}"
+    exit 1
 fi
