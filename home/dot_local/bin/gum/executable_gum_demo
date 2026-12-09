@@ -1,3 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
 gum_demo() {
     show_usage "backup-notes" "Sync markdown notes to cloud storage" \
         "@usage:backup-notes <command> [flag]" \

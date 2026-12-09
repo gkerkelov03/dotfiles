@@ -1,3 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
 print_usage() {
     gum_show_usage "gum_confirm" "Ask a yes/no question" \
         "@usage:gum_confirm <question>" \

@@ -1,3 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
 print_usage() {
     gum_show_usage "gum_spin" "Show a spinner while a command runs" \
         "@usage:gum_spin <title> <command> [args...]" \

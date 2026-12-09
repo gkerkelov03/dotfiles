@@ -1,3 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
 print_usage() {
     gum_show_usage "gum_choose_one" "Pick a single option from a list" \
         "@usage:gum_choose_one <header> <option> [option...]" \
