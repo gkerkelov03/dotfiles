@@ -81,6 +81,7 @@ if status is-interactive
 
     alias chezmoi-run-scripts="chezmoi apply --include=scripts"
     alias refresh-mirrors="sudo systemctl start reflector.service"
+    alias restart-caelestia="caelestia shell -k; caelestia shell -d"
 
     # fish calls this after loading the key binding preset, so these
     # survive any reload or switch of fish_key_bindings

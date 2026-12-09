@@ -9,9 +9,12 @@ demo() {
         "@note:Requires rclone to be authenticated first."
 
     show_finished_step "Callout Hierarchy"
+
+    echo ""
     show_info "Syncing local dotfiles with remote repository"
-    show_warning "Cache directory exceeds 2 GB threshold"
+
     show_error "Failed to connect to daemon on port 8080"
+    show_warning "Cache directory exceeds 2 GB threshold"
 
     show_finished_step "Single-Select Menu"
     local picked

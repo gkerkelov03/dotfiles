@@ -1,28 +1,49 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+source "$HOME/dotfiles/home/dot_local/bin/executable_gum-helper"
+reproduce_qwesty_folder_path=${BASH_SOURCE[0]%/*}
+
+init_steps 16
+
+# type the password once; the spinner would hide a prompt later
+sudo -v
+
 #cleanup the .config folder because some random apps put some random stuff in there when installed
 rm -rf ~/.config/*
+show_finished_step "clean up the .config folder"
 
 # apply the dotfiles first so our caelestia cli and shell configs are in place otherwise caelestia is gonna put a bunch of bullshit in the .config folder
-chezmoi --source ~/dotfiles init --apply
+spin "Applying the dotfiles" chezmoi --source ~/dotfiles init --apply
+show_finished_step "apply the dotfiles"
 
-bash "./install-caelestia.sh"
-bash "./setup-home-folders.sh"
-bash "./setup-greetd-and-airlock.sh"
+spin "Installing caelestia" "$reproduce_qwesty_folder_path/install-caelestia.sh"
+show_finished_step "install caelestia"
 
-#Install latest version of the fish plugins from and configure the prompt for the fish shell (tide)
-fish -c 'fisher update && configure-tide'
+spin "Setting up the home folders" "$reproduce_qwesty_folder_path/setup-home-folders.sh"
+show_finished_step "set up the home folders"
+
+spin "Setting up greetd and airlock" "$reproduce_qwesty_folder_path/setup-greetd-and-airlock.sh"
+show_finished_step "set up greetd and airlock"
+
+#Install latest version of the fish plugins and configure the prompt for the fish shell (tide)
+spin "Installing the fish plugins" fish -c 'fisher update && configure-tide'
+show_finished_step "install the fish plugins and configure tide"
 
 #Install the exact version of the yazi plugins(commit hash) pinned in /yazi/package.toml
-ya pkg install
+spin "Installing the yazi plugins" ya pkg install
+show_finished_step "install the yazi plugins"
 
 #Install the latest Arch ISO straight into libvirt's folder (QEMU can read it there)
-sudo wget -O /var/lib/libvirt/images/arch.iso https://geo.mirror.pkgbuild.com/iso/latest/archlinux-x86_64.iso
-bash "./create-arch-vm-in-virt-manager.sh"
+spin "Downloading the latest Arch ISO" sudo wget -O /var/lib/libvirt/images/arch.iso https://geo.mirror.pkgbuild.com/iso/latest/archlinux-x86_64.iso
+show_finished_step "download the latest Arch ISO"
+
+"$reproduce_qwesty_folder_path/create-arch-vm-in-virt-manager.sh"
+show_finished_step "create the Arch VM in virt-manager"
 
 #Make fish the default shell. It takes effect on your next login. The current shell session is unchanged
 chsh -s /bin/fish
+show_finished_step "make fish the default shell"
 
 #Setup shell integration for worktrunk mainly for autocompletions and for wt switch <branch> to be able to cd into the branche's directory, which is done by just putting a wrapper function wt.fish into fish/functions
 wt config shell install fish --yes
@@ -41,5 +62,7 @@ sudo virsh net-autostart default
 
 #the service that starts the ssh-agent
 systemctl --user enable --now ssh-agent.service
+show_finished_step "enable the necessary systemd services"
 
-echo "Done"
+echo ""
+show_info "Successfully reproduced the qwesty environment. Please log out and log back in to apply the changes."

@@ -50,7 +50,9 @@ for pkg in "${all_packages[@]}"; do
     fi
 done
 
+echo ""
 show_info "Installation finished!"
+
 if ((${#failed_pkgs[@]} > 0)); then
     show_error "Failed packages (${#failed_pkgs[@]}): ${failed_pkgs[*]}"
     exit 1

@@ -1,6 +1,10 @@
 {
+  "wallpaper": {
+    "postHook": "sudo -n astra-airlock --sync >/dev/null 2>&1"
+  },
+
   "theme": {
-    "postHook": "sudo -n astra-airlock --sync",
+    "postHook": "sudo -n astra-airlock --sync >/dev/null 2>&1",
     "enableDiscord": false,
     "enableSpicetify": false,
     "enablePandora": false,
@@ -24,9 +28,5 @@
     "todo": {
       "todoist": { "enable": false }
     }
-  },
-
-  "wallpaper": {
-    "postHook": "sudo -n astra-airlock --sync"
   }
 }
