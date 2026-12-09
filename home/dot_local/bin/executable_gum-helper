@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
-# gum-helper: run it as a CLI (gum-helper spin ...) or source it to get all helpers.
 
-# Load every helper function. Path is relative to this file, so it works for
-# the installed copy (~/.local/bin + ~/.local/lib/gum) without hardcoding $HOME.
+# source all gum helper functions from the lib directory
 _gum_lib_dir="$HOME/dotfiles/home/dot_local/lib/gum"
 for _gum_file in "$_gum_lib_dir"/*; do
     [[ -f $_gum_file ]] || continue
@@ -10,55 +8,28 @@ for _gum_file in "$_gum_lib_dir"/*; do
 done
 unset _gum_lib_dir _gum_file
 
-gum_helper_usage() {
+print_usage() {
     show_usage "gum-helper" "Shared gum helpers for bash and fish scripts" \
-        "@usage:gum-helper <command> [args...]" \
-        "@command:show-usage|Display a beautiful usage menu" \
-        "@command:show-step <text>|Display a major workflow step" \
-        "@command:show-info <text>|Display a borderless informational badge" \
-        "@command:show-warning <text>|Display a bordered warning callout" \
-        "@command:show-error <text>|Display a double-bordered error callout (to stderr)" \
-        "@command:confirm <question>|Ask a yes/no question (returns 0 or 1)" \
-        "@command:choose-one <header> <opt...>|Single-select menu (prints choice to stdout)" \
-        "@command:choose-many <header> <opt...>|Multi-select menu (prints choices to stdout)" \
-        "@command:input-text [flags] <header> [placeholder]|Prompt for a line of text (prints to stdout)" \
-        "@command:spin <title> <cmd> [args...]|Run a command behind a spinner" \
-        "@command:require-binaries <cmd...>|Verify required binaries exist in PATH" \
+        "@usage:gum-helper <command>" \
         "@command:demo|Run an interactive visual & functional demo" \
-        "@flag:-p, --password|input-text: hide the typed characters" \
-        "@flag:-d, --default <val>|input-text: pre-fill a default value" \
-        "@example:gum-helper choose-one \"Pick one\" sync setup|Single-select menu, choice printed to stdout" \
-        "@example:gum-helper input-text -p \"Password\"|Prompt without echoing the typed characters" \
-        "@example:gum-helper spin \"Syncing\" rclone bisync ...|Run a command behind a spinner" \
-        "@note:spin runs its command as a subprocess, so it can't call shell functions." \
-        "@note:in bash scripts, 'source gum-helper' and call the functions directly (show_step, spin, ...)."
+        "@command:help|Show this message" \
+        "@example:gum-helper demo|Try every helper interactively" \
+        "@note:the CLI only exposes 'demo'. To use the helpers themselves, 'source gum-helper' in a bash script and call the functions directly (show_step, spin, choose_one, ...)."
 }
 
 gum_helper_main() {
     local cmd="${1:-}"
     if [[ -z "$cmd" ]]; then
-        gum_helper_usage >&2
+        print_usage >&2
         exit 1
     fi
     shift
 
     case "$cmd" in
-    show-usage) show_usage "$@" ;;
-    show-step) show_step "$@" ;;
-    show-info) show_info "$@" ;;
-    show-warning) show_warning "$@" ;;
-    show-error) show_error "$@" ;;
-    confirm) confirm "$@" ;;
-    choose-one) choose_one "$@" ;;
-    choose-many) choose_many "$@" ;;
-    input-text) input_text "$@" ;;
-    spin) spin "$@" ;;
-    require-binaries) require_binaries "$@" ;;
     demo) demo ;;
-    -h | --help | help) gum_helper_usage ;;
+    -h | --help | help) print_usage ;;
     *)
-        echo "Unknown command: $cmd" >&2
-        gum_helper_usage >&2
+        print_usage >&2
         exit 1
         ;;
     esac

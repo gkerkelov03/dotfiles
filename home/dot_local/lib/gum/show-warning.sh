@@ -1,5 +1,9 @@
 show_warning() {
-    local text="${1:?Missing text for show-warning}"
+    [[ $# -ge 1 ]] || {
+        show_error "${FUNCNAME[0]} requires text."
+        return 1
+    }
+    local text="$1"
 
     gum style \
         --foreground "$COLOR_WARN" \

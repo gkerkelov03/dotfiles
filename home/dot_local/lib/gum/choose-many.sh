@@ -1,11 +1,15 @@
 choose_many() {
-    local header="${1:?Missing header for choose-multi}"
-
-    shift
-    [[ $# -eq 0 ]] && {
-        show_error "choose-multi requires at least one option."
+    local header="${1:-}"
+    if [[ -z $header ]]; then
+        show_error "${FUNCNAME[0]} requires a header."
         return 1
-    }
+    fi
+    shift
+
+    if (($# == 0)); then
+        show_error "${FUNCNAME[0]} requires at least one option."
+        return 1
+    fi
 
     local title hint styled_header
     title=$(CLICOLOR_FORCE=1 gum style --foreground "$COLOR_STEP" --bold "❯ $header")

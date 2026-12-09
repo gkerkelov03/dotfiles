@@ -1,6 +1,6 @@
-#input_text [-p|--password] [-d|--default <value>] <header> [placeholder]
-#input_text -p -d "sample" "Enter a passphrase" "hidden while typing"
-#input_text -d "sample" -p "Enter a passphrase" "hidden while typing"
+# input_text [-p|--password] [-d|--default <value>] <header> [placeholder]
+# input_text -p -d "sample" "Enter a passphrase" "hidden while typing"
+# input_text -d "sample" -p "Enter a passphrase" "hidden while typing"
 
 input_text() {
     local password=0
@@ -10,7 +10,11 @@ input_text() {
         case "$1" in
         -p | --password) password=1 ;;
         -d | --default)
-            default="${2:?Missing value for --default}"
+            [[ $# -ge 2 ]] || {
+                show_error "${FUNCNAME[0]} --default requires a value."
+                return 1
+            }
+            default="$2"
             shift # extra shift: the option takes a value
             ;;
         --)
@@ -18,14 +22,18 @@ input_text() {
             break
             ;;
         *)
-            show_error "unknown option '$1' for input-text"
+            show_error "${FUNCNAME[0]} unknown option '$1'."
             return 1
             ;;
         esac
         shift
     done
 
-    local header="${1:?Missing header for input}"
+    [[ $# -ge 1 ]] || {
+        show_error "${FUNCNAME[0]} requires a header."
+        return 1
+    }
+    local header="$1"
     local placeholder="${2:-}"
 
     local styled_header

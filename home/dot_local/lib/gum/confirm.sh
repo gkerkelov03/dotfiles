@@ -1,5 +1,9 @@
 confirm() {
-    local question="${1:?Missing question for confirm}"
+    [[ $# -ge 1 ]] || {
+        show_error "${FUNCNAME[0]} requires a question."
+        return 1
+    }
+    local question="$1"
 
     gum confirm "$question" \
         --prompt.foreground="$COLOR_STEP" \

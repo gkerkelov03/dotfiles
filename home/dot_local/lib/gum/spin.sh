@@ -1,9 +1,13 @@
 spin() {
-    local title="${1:?Missing title for spin}"
+    [[ $# -ge 1 ]] || {
+        show_error "${FUNCNAME[0]} requires a title."
+        return 1
+    }
+    local title="$1"
     shift
 
-    [[ $# -eq 0 ]] && {
-        show_error "Spinner requires a command."
+    [[ $# -ge 1 ]] || {
+        show_error "${FUNCNAME[0]} requires a command."
         return 1
     }
 

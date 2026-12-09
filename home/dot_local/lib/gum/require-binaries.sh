@@ -1,6 +1,6 @@
 require_binaries() {
     if [[ $# -eq 0 ]]; then
-        show_error "require-binaries needs at least one binary name."
+        show_error "${FUNCNAME[0]} needs at least one binary name."
         return 1
     fi
 

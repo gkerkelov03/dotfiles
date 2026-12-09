@@ -1,9 +1,13 @@
 choose_one() {
-    local header="${1:?Missing header for choose}"
-
+    [[ $# -ge 1 ]] || {
+        show_error "${FUNCNAME[0]} requires a header."
+        return 1
+    }
+    local header="$1"
     shift
-    [[ $# -eq 0 ]] && {
-        show_error "choose-one requires at least one option." >&2
+
+    [[ $# -ge 1 ]] || {
+        show_error "${FUNCNAME[0]} requires at least one option."
         return 1
     }
 
