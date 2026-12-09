@@ -15,9 +15,9 @@ print_usage() {
         "@command:show-warning <text>|Display a bordered warning callout" \
         "@command:show-error <text>|Display a double-bordered error callout (to stderr)" \
         "@command:confirm <question>|Ask a yes/no question (returns 0 or 1)" \
-        "@command:choose <header> <opt...>|Single-select menu (prints choice to stdout)" \
-        "@command:choose-multi <header> <opt...>|Multi-select menu (prints choices to stdout)" \
-        "@command:input [flags] <header> [placeholder]|Prompt for a line of text (prints to stdout)" \
+        "@command:choose-one <header> <opt...>|Single-select menu (prints choice to stdout)" \
+        "@command:choose-many <header> <opt...>|Multi-select menu (prints choices to stdout)" \
+        "@command:input-text [flags] <header> [placeholder]|Prompt for a line of text (prints to stdout)" \
         "@command:spin <title> <cmd> [args...]|Run a command behind a spinner" \
         "@command:require-binaries <cmd...>|Verify required binaries exist in PATH" \
         "@command:demo|Run an interactive visual & functional demo" \
