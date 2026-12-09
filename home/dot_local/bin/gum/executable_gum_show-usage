@@ -1,20 +1,19 @@
-# Usage:
-#   show_usage <name> <description> <@section:content> ...
-#
-# Mandatory: @usage:<syntax>, @example:<cmd>|<desc>
-# Optional:  @command:<cmd>|<desc>, @flag:<flag>|<desc>, @env:<VAR>|<desc>, @note:<text>
+print_usage() {
+    gum_show_usage "gum_show_usage" "Print a boxed help screen for a script" \
+        "@usage:gum_show_usage <name> <description> <@section:content>..." \
+        "@flag:-h, --help|Show this help output" \
+        "@example:gum_show_usage \"backup\" \"Sync notes\" \"@usage:backup <command>\" \"@example:backup sync|Run a sync\"|Minimal usage screen" \
+        "@note:Mandatory sections: @usage:<syntax> and @example:<cmd>|<desc>." \
+        "@note:Optional sections: @command, @flag, @env and @note." \
+        "@note:Use | to separate the left column from its description."
+}
 
-# Example:
-# gum-helper show-usage "backup-notes" "Sync markdown notes to cloud storage" \
-#             "@usage:backup-notes <command> [flag]" \
-#             "@command:sync|Push and pull notes now" \
-#             "@flag:--dry-run|Preview changes without uploading" \
-#             "@flag:-h, --help|Show this help output" \
-#             "@example:backup-notes sync --dry-run|Test a sync safely" \
-#             "@env:NOTES_DIR|Override default ~/notes folder" \
-#             "@note:Requires rclone to be authenticated first."
+gum_show_usage() {
+    if [[ ${1-} == -h || ${1-} == --help ]]; then
+        print_usage
+        return 0
+    fi
 
-show_usage() {
     [[ -z ${1-} ]] && {
         show_error "show_usage: missing script name"
         return 1
@@ -86,7 +85,7 @@ show_usage() {
     }
     _pill() {
         local c="$1" t="$2"
-        printf '%s\033[0m%s\033[30m\033[1m %s \033[0m%s\033[0m' \
+        printf '%s\033[0m%s\033[30m\033[1m %s \033[0m%s\033[0m' \
             "$(_fg "$c")" "$(_bg "$c")" "$t" "$(_fg "$c")"
     }
 
@@ -101,7 +100,7 @@ show_usage() {
             # Treat non-ASCII / supplementary glyphs (like emojis and powerline caps) as width 2 or 1
             if ((code > 127)); then
                 case "$ch" in
-                 |  | ─ | │ | ╭ | ╮ | ╰ | ╯) ((len += 1)) ;;
+                 |  | ─ | │ | ╭ | ╮ | ╰ | ╯) ((len += 1)) ;;
                 *) ((len += 2)) ;;
                 esac
             else

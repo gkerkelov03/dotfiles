@@ -1,4 +1,4 @@
-demo() {
+gum_demo() {
     show_usage "backup-notes" "Sync markdown notes to cloud storage" \
         "@usage:backup-notes <command> [flag]" \
         "@command:sync|Push and pull notes now" \
