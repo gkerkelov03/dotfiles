@@ -34,7 +34,7 @@ export -f install_paru
 # Install paru if not already installed
 if ! command -v paru >/dev/null 2>&1; then
     sudo -v
-    spin "Installing paru" install_paru
+    gum-helper spin "Installing paru" install_paru
 fi
 
 step=$((step + 1))
