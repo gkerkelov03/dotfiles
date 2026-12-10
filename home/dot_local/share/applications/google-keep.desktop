@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Notes
+Name=Google Keep
 Exec=xdg-open "https://keep.google.com/u/0/"
-Icon=web-browser
+Icon=google-keep
 Categories=Network;
 Terminal=false

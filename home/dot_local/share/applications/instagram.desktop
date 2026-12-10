@@ -2,6 +2,6 @@
 Type=Application
 Name=Instagram
 Exec=xdg-open "https://www.instagram.com/direct"
-Icon=web-browser
+Icon=instagram
 Categories=Network;
 Terminal=false

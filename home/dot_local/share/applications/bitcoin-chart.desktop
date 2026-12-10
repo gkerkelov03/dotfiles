@@ -1,7 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=Bitcoin Chart
-Exec=xdg-open "https://www.tradingview.com/chart/BWjDE2jV/?symbol=BITSTAMP%%3ABTCUSD"
-Icon=web-browser
+Name=BTC Chart
+Comment=TradingView BTC Chart
+Exec=xdg-open "https://www.tradingview.com/chart/xU3cgBPp/?symbol=CRYPTO%3ABTCUSD"
+Icon=bitcoin
 Categories=Network;
 Terminal=false

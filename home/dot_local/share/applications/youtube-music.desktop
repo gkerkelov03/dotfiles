@@ -2,6 +2,6 @@
 Type=Application
 Name=YouTube Music
 Exec=xdg-open "https://music.youtube.com"
-Icon=web-browser
+Icon=youtube-music
 Categories=Network;
 Terminal=false

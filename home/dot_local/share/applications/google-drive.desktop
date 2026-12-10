@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Google Drive
+Exec=xdg-open "https://drive.google.com/drive/my-drive"
+Icon=google-drive
+Categories=Network;
+Terminal=false

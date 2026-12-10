@@ -2,6 +2,6 @@
 Type=Application
 Name=Discord
 Exec=xdg-open "https://discord.com/channels/@me"
-Icon=web-browser
+Icon=discord
 Categories=Network;
 Terminal=false

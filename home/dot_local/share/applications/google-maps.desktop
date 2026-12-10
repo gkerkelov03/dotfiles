@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Maps
+Name=Google Maps
 Exec=xdg-open "https://www.google.com/maps"
-Icon=web-browser
+Icon=google-maps
 Categories=Network;
 Terminal=false

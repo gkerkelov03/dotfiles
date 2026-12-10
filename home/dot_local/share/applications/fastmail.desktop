@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Mail
+Name=Fastmail
 Exec=xdg-open "https://app.fastmail.com/mail/Inbox"
-Icon=web-browser
+Icon=/home/gkerkelov03/dotfiles/home/dot_local/share/icons/fastmail.png
 Categories=Network;
 Terminal=false

@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Tasks
+Name=Google Tasks
 Exec=xdg-open "https://tasks.google.com/tasks/"
-Icon=web-browser
+Icon=/home/gkerkelov03/dotfiles/home/dot_local/share/icons/google-tasks.webp
 Categories=Network;
 Terminal=false

@@ -2,6 +2,6 @@
 Type=Application
 Name=GitHub
 Exec=xdg-open "https://github.com/gkerkelov03?tab=repositories"
-Icon=web-browser
+Icon=github
 Categories=Network;
 Terminal=false

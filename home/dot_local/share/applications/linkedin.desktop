@@ -2,6 +2,6 @@
 Type=Application
 Name=LinkedIn
 Exec=xdg-open "https://linkedin.com/in/gkerkelov03"
-Icon=web-browser
+Icon=/home/gkerkelov03/dotfiles/home/dot_local/share/icons/linkedin.webp
 Categories=Network;
 Terminal=false

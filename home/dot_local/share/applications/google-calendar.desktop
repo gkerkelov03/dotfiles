@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Calendar
+Name=Google Calendar
 Exec=xdg-open "https://calendar.google.com/calendar/u/0/r"
-Icon=web-browser
+Icon=/home/gkerkelov03/dotfiles/home/dot_local/share/icons/google-calendar.webp
 Categories=Network;
 Terminal=false
