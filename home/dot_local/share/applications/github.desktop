@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=GitHub
+Exec=xdg-open "https://github.com/gkerkelov03?tab=repositories"
+Icon=web-browser
+Categories=Network;
+Terminal=false

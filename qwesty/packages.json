@@ -71,8 +71,10 @@
   "gui apps": {
     "mpv": "media player",
     "keepassxc": "passwords manager",
+    "signed": "app for writing over pdf files. coming from the omarchy packages repository",
     "libreoffice-fresh": "word, excel, power point, visio, access and some math formulas",
     "localsend-bin": "file sending among devices in the LAN. There is mobile app as well",
+    "electrum": "electrum the software BTC wallet app",
     "satty": "image preview GUI app, the default we use for xdg-open"
   },
   "git": {
@@ -113,6 +115,7 @@
   },
   "utilities": {
     "networkmanager": "wifi, ethernet & vpn manager (nmcli, nmtui)",
+    "gum": "beautiful user input and output for cli tools, use it in your scripts instead of echo and read and so on..",
     "man-db": "the man and mandb commands",
     "ouch": "archive & unarchive primarely for me to use",
     "unzip": "unzipping needed by some tools",
@@ -125,6 +128,8 @@
     "hyprpicker": "extract hex from a color on your screen",
     "plocate": "the fastest version of the locate command, better locate and mlocate",
     "dosfstools": "file system dyagnostics tools like fsck.fat",
+    "ast-grep": "search and replace tool for source code files that is self contained rust binary and uses built-in Abstract Syntax Trees (ASTs) to understand code structure. It is optional backend search-and-replace engine for the grug-far.nvim plugin",
+    "archiso": "tool for making arch linux isos. even the official arch iso is made by this tool. The tool has two profiles a baseline profile and a releng one. They are just a starting point for your iso. The releng one is exactly the one that the official arch iso is built from so when you change it and build it you tweak the official arch iso however you want. The releng profile is located at /usr/share/archiso/configs/releng after you install the archiso tool and you just copy it to a folder of your choice and start tweaking it",
     "trash-cli": "tool that implements the official Trash specification. Provides tools to use with the trash like trash-put, trash-list, trash-restore, trash-empty, trash-rm. There are other tools equivalent to trash-cli that are maybe a little better but trash-cli is very mature and very well maintained in the official arch repos.",
     "ydotool": "simulate keyboard or mouse input via a cli tool. Wayland native and mainly used in scripts.",
     "yt-dlp": "free, open-source cli for downloading video, audio, subtitles, and metadata from YouTube and over 1,700 other websites."
@@ -160,12 +165,7 @@
   "unsorted": {
     "w3m": "text browser tui",
     "browsh-bin": "browser tui that is using the firefox engine. It depends on firefox to be installed.",
-    "gcalcli": "google calendar cli",
-    "gum": "beautiful user input and output for cli tools, use it in your scripts instead of echo and read and so on..",
-    "ast-grep": "search and replace tool for source code files that is self contained rust binary and uses built-in Abstract Syntax Trees (ASTs) to understand code structure. It is optional backend search-and-replace engine for the grug-far.nvim plugin",
-    "archiso": "tool for making arch linux isos. even the official arch iso is made by this tool. The tool has two profiles a baseline profile and a releng one. They are just a starting point for your iso. The releng one is exactly the one that the official arch iso is built from so when you change it and build it you tweak the official arch iso however you want. The releng profile is located at /usr/share/archiso/configs/releng after you install the archiso tool and you just copy it to a folder of your choice and start tweaking it",
     "ytm-player-git": "youtube music TUI",
-    "gophertube-bin": "youtube TUI",
-    "electrum": "electrum the software BTC wallet app"
+    "gophertube-bin": "youtube TUI"
   }
 }

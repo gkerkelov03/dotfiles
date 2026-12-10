@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Maps
+Exec=xdg-open "https://www.google.com/maps"
+Icon=web-browser
+Categories=Network;
+Terminal=false

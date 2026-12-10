@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Cloudflare
+Exec=xdg-open "https://dash.cloudflare.com/decc4f38e6690185af87a2cfdd1e73f4/gkerkelov03.com"
+Icon=web-browser
+Categories=Network;
+Terminal=false

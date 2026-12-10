@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Instagram
+Exec=xdg-open "https://www.instagram.com/direct"
+Icon=web-browser
+Categories=Network;
+Terminal=false

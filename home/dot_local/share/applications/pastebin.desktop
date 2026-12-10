@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Pastebin
+Exec=xdg-open "https://pastebin.com/"
+Icon=web-browser
+Categories=Network;
+Terminal=false

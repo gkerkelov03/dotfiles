@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=YouTube Music
+Exec=xdg-open "https://music.youtube.com"
+Icon=web-browser
+Categories=Network;
+Terminal=false

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Mail
+Exec=xdg-open "https://app.fastmail.com/mail/Inbox"
+Icon=web-browser
+Categories=Network;
+Terminal=false

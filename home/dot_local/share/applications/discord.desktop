@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Discord
+Exec=xdg-open "https://discord.com/channels/@me"
+Icon=web-browser
+Categories=Network;
+Terminal=false

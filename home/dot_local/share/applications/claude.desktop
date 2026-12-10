@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Claude
+Exec=xdg-open "https://claude.ai/new"
+Icon=web-browser
+Categories=Network;
+Terminal=false

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Notes
+Exec=xdg-open "https://keep.google.com/u/0/"
+Icon=web-browser
+Categories=Network;
+Terminal=false

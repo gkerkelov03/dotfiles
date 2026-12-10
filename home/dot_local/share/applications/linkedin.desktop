@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=LinkedIn
+Exec=xdg-open "https://linkedin.com/in/gkerkelov03"
+Icon=web-browser
+Categories=Network;
+Terminal=false

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Tasks
+Exec=xdg-open "https://tasks.google.com/tasks/"
+Icon=web-browser
+Categories=Network;
+Terminal=false
