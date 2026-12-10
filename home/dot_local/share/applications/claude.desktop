@@ -1,7 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Claude
-Exec=xdg-open "https://claude.ai/new"
-Icon=/home/gkerkelov03/dotfiles/home/dot_local/share/icons/claude.webp
-Categories=Network;
-Terminal=false
