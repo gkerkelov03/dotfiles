@@ -4,7 +4,7 @@ set -euo pipefail
 source "$HOME/dotfiles/home/dot_local/bin/executable_gum-helper"
 reproduce_qwesty_folder_path=${BASH_SOURCE[0]%/*}
 
-init_steps 16
+init_steps 11
 
 # type the password once; the spinner would hide a prompt later
 sudo -v
@@ -62,7 +62,10 @@ sudo virsh net-autostart default
 
 #the service that starts the ssh-agent
 systemctl --user enable --now ssh-agent.service
-show_finished_step "enable the necessary systemd services"
 
+sudo systemctl enable --now tailscaled
+sudo tailscale set --operator=$USER
+
+show_finished_step "enable the necessary systemd services"
 echo ""
 show_info "Successfully reproduced the qwesty environment. Please log out and log back in to apply the changes."

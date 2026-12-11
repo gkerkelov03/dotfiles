@@ -6,9 +6,10 @@ set -Ux TIME_STYLE '+%d/%m/%Y %H:%M' #time format for eza and ls mainly
 # Set the default fish_greeting to nothing, otherwise it prints "Welcome to fish"
 set -g fish_greeting
 
+# load caelestia color scheme
+cat ~/.local/state/caelestia/sequences.txt 2>/dev/null
+
 if status is-interactive
-    # load caelestia color scheme
-    cat ~/.local/state/caelestia/sequences.txt 2>/dev/null
 
     # the terminal width in call-fastfetch is calculated too early otherwise and is wrong
     sleep 0.01

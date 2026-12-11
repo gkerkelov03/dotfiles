@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Name=GitHub
-Exec=xdg-open "https://github.com/gkerkelov03?tab=repositories"
+Exec=xdg-open "https://github.com/stars/gkerkelov03/lists/repos"
 Icon=github
 Categories=Network;
 Terminal=false
