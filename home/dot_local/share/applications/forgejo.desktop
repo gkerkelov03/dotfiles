@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=YouTube
+Exec=xdg-open "http://nas.gkerkelov03.com:3000/"
+Icon=forgejo
+Categories=Network;
+Terminal=false

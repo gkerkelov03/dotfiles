@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=YouTube
+Exec=xdg-open "https://youtube.com"
+Icon=youtube
+Categories=Network;
+Terminal=false
