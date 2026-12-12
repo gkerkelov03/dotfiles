@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=YouTube
-Exec=xdg-open "https://youtube.com"
-Icon=youtube
+Name= Ugreen NAS
+Exec=xdg-open "http://nas.gkerkelov03.com/"
+Icon=/home/gkerkelov03/dotfiles/home/dot_local/share/icons/ugreen-nas.png
 Categories=Network;
 Terminal=false

@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=YouTube
+Name=Forgejo
 Exec=xdg-open "http://nas.gkerkelov03.com:3000/"
-Icon=forgejo
+Icon=/home/gkerkelov03/dotfiles/home/dot_local/share/icons/forgejo.hex.svg
 Categories=Network;
 Terminal=false
