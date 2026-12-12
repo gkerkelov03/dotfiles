@@ -107,7 +107,7 @@
   },
 
   "launcher": {
-    "favouriteApps": ["firefox", "org.keepassxc.KeePassXC", "yazi", "nvim"],
+    "favouriteApps": [],
     "hiddenApps": [],
     "maxShown": 4,
     "maxWallpapers": 5,
