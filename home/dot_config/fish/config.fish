@@ -44,19 +44,12 @@ if status is-interactive
     abbr gd 'git diff'
     abbr ga 'git add'
     abbr gaa 'git add -A'
-    abbr gc --set-cursor 'git commit -m "%"'
-    abbr gcs --set-cursor 'git commit -m "save%"'
     abbr gl 'git log'
-    abbr gs git-status
-    abbr gst 'git stash'
-    abbr gsp 'git stash pop'
     abbr gp 'git push'
     abbr gpl 'git pull'
-    abbr gsw 'git switch'
-    abbr gsm 'git switch main'
-    abbr gb 'git branch'
-    abbr gbd 'git branch -d'
-    abbr gco 'git checkout'
+    abbr gc --set-cursor 'git commit -m "%"'
+    abbr gs git-status
+    abbr gacp git-add-commit-push
 
     #trash-cli
     abbr t trash-put
@@ -107,6 +100,13 @@ if status is-interactive
         tldr $argv 2>/dev/null; or command man $argv
     end
 
+    function git-add-commit-push --description 'add -A, commit -m "save", push'
+        git add -A; and git commit -m save; and git push
+    end
+
+    function mkcd --description 'create a directory and cd into it'
+        mkdir -p $argv[1]; and cd $argv[1]
+    end
     function mkcd --description 'create a directory and cd into it'
         mkdir -p $argv[1]; and cd $argv[1]
     end
